@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Email 邮件开发界面</title>
+    <!-- <link rel="stylesheet" href="https://unpkg.com/reset-css@4.0.1/reset.css"> -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/element-ui/lib/theme-chalk/index.css"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      #app {
+        font-family: "Avenir", Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        color: #2c3e50;
+      }
+
+      .container {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: row;
+        overflow: hidden;
+      }
+
+      .half-panel {
+        flex: 1 1;
+        width: 50%;
+        height: 100%;
+        display: inline-block;
+        border: 1px solid gray;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .left-panel {
+        padding: 16px;
+        overflow: auto;
+        width: 100%;
+        height: 100%;
+      }
+
+      .left-panel h2 {
+        display: none;
+      }
+
+      .half-panel > header {
+        padding: 10px 10px;
+        background: #3274e6;
+        color: white;
+        box-shadow: 0 0 2px 0 rgba(0, 0, 0, 0.3);
+        flex: 0 0;
+      }
+
+      .json-editor {
+        margin-top: 16px;
+      }
+
+      .code-area {
+        background: gray;
+        color: white;
+        padding: 16px 32px;
+        margin-top: 8px;
+        border-radius: 4px;
+      }
+
+      .el-form .sub {
+        margin-left: 32px;
+        position: relative;
+        padding: 4px;
+      }
+
+      .sub::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        border-radius: 5px;
+        top: 28px;
+        bottom: 4px;
+        width: 4px;
+        background: #3274e6;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <script type="text/html" id="t-app">
+      <div class="container">
+        <div class="half-panel">
+          <header>参数设置</header>
+          <left-panel @change-url="updateUrl"></left-panel>
+        </div>
+        <div class="half-panel">
+          <header>预览窗口</header>
+          <iframe :src="url" frameborder="0" width="100%" height="100%" ref="web"></iframe>
+        </div>
+      </div>
+    </script>
+
+    <script type="text/html" id="t-left-panel">
+      <div class="left-panel">
+        <el-select v-model="template" size="small">
+          <el-option v-for="tpl in templates" :key="tpl" :label="tpl" :value="tpl"></el-option>
+        </el-select>
+        <el-button type="button" @click="loadSchema(template)" size="small">Load Schema</el-button>
+        <el-switch v-model="showData" size="small"></el-switch> 显示渲染数据
+        <pre v-if="showData" class="code-area">{{JSON.stringify(query, null, 2)}}</pre>
+        <json-editor v-model="query" :schema="schema" v-if="schema" class="json-editor" @change="submit">
+          <el-button type="button" @click="submit" size="small">Submit</el-button>
+        </json-editor>
+      </div>
+    </script>
+
+    <!-- 这里锁定版本，如果需要升级，请尝试切换版本 -->
+    <script src="https://unpkg.com/vue@2.5.17/dist/vue.js"></script>
+    <script src="https://unpkg.com/element-ui@2.4.8/lib/index.js"></script>
+    <script src="https://unpkg.com/vue-json-ui-editor@0.9.0/lib/json-editor.min.js"></script>
+    <script type="module" src="./js/index.mjs"></script>
+  </body>
+</html>
